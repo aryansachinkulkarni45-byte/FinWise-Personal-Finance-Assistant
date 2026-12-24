@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+.streamlit/secrets*.toml
+
+# Local environment / credentials
+.env
+.env.*
+credentials.json
+*.key
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
