@@ -28,6 +28,7 @@ def _streamlit_secret(name: str) -> str | None:
         aliases = {
             "GROQ_API_KEY": "groq_api_key",
             "GEMINI_API_KEY": "gemini_api_key",
+            "ALPHA_VANTAGE_API_KEY": "alpha_vantage_api_key",
             "OLLAMA_MODEL": "ollama_model",
             "OLLAMA_BASE_URL": "ollama_base_url",
         }
@@ -48,7 +49,7 @@ def load_credentials() -> dict[str, str]:
                 data.update({str(k): str(v) for k, v in loaded.items() if v})
         except (OSError, json.JSONDecodeError):
             pass
-    aliases = ["GROQ_API_KEY", "GEMINI_API_KEY", "OLLAMA_MODEL", "OLLAMA_BASE_URL"]
+    aliases = ["GROQ_API_KEY", "GEMINI_API_KEY", "ALPHA_VANTAGE_API_KEY", "OLLAMA_MODEL", "OLLAMA_BASE_URL"]
     for name in aliases:
         value = os.getenv(name) or _streamlit_secret(name)
         if value:

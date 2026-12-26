@@ -34,7 +34,8 @@ class AIClientTests(unittest.TestCase):
             {"role": "assistant", "content": "Understood. What purchase are you considering?"},
             {"role": "user", "content": "Could I afford an SUV?"},
         ]
-        messages = _conversation_messages(history, "Could I afford an SUV?")
+        messages = _conversation_messages(history, "Could I afford an SUV?", research_context="Reuters: recent auto finance report")
+        self.assertIn("Reuters: recent auto finance report", messages[0]["content"])
         self.assertEqual(messages[1]["content"], "My income is ₹1,50,000")
         self.assertEqual(messages[-1]["content"], "Could I afford an SUV?")
         self.assertEqual(messages[-1]["role"], "user")

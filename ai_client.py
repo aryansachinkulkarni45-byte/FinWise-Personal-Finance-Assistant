@@ -103,6 +103,8 @@ You can help with budgeting, cash flow, savings, emergency funds, loans and EMIs
 
 Be numerically careful: show assumptions, formulas or calculation steps for estimates. Interpret a house price such as ₹1 crore as property value, not monthly salary. Interpret an income figure as income only when the wording says income/salary/earnings. Ask one concise clarification only when essential information is missing. Never invent current interest rates, fuel prices, product prices, tax rules or market returns; state when a figure is an assumption and ask for current local inputs when needed. Clearly label examples and estimates.
 
+When current research is supplied in the system context, use it for current finance, market, policy and inflation claims. Cite source URLs from that context in Markdown and include the publisher/date. If no recent trusted source is supplied, answer general concepts only and clearly state that current conditions were not verified. Do not invent live prices, current interest rates, events, returns or policy changes.
+
 Do not promise investment returns or recommend a specific financial product as suitable without a full profile. Explain risks and distinguish education from regulated financial, tax or legal advice. Do not request account numbers, passwords, card numbers, OTPs or other highly sensitive credentials.
 
 At the end of every answer, add one final line in this exact format, containing 2 or 3 natural, specific questions related to the user's current question and your answer:
@@ -110,8 +112,15 @@ FOLLOWUPS: ["question 1", "question 2", "question 3"]
 Do not use generic follow-ups. The questions must logically continue the conversation and must not ask for information already provided."""
 
 
-def _conversation_messages(history: list[dict[str, str]], current_question: str) -> list[dict[str, str]]:
-    messages = [{"role": "system", "content": build_system_prompt()}]
+def _conversation_messages(
+    history: list[dict[str, str]],
+    current_question: str,
+    research_context: str = "",
+) -> list[dict[str, str]]:
+    system_content = build_system_prompt()
+    if research_context:
+        system_content += "\n\nCURRENT RETRIEVED FINANCE RESEARCH (use it for current claims and cite its source URLs):\n" + research_context
+    messages = [{"role": "system", "content": system_content}]
     for item in history[-12:]:
         role = item.get("role")
         content = item.get("content", "")
@@ -135,9 +144,17 @@ def _parse_followups(raw_text: str) -> tuple[str, list[str]]:
     return answer, followups
 
 
-def generate_response(provider: str, api_key: str | None, history: list[dict[str, str]], current_question: str, ollama_model: str = "llama3.2", ollama_base_url: str = "http://localhost:11434") -> tuple[str, list[str], str]:
+def generate_response(
+    provider: str,
+    api_key: str | None,
+    history: list[dict[str, str]],
+    current_question: str,
+    ollama_model: str = "llama3.2",
+    ollama_base_url: str = "http://localhost:11434",
+    research_context: str = "",
+) -> tuple[str, list[str], str]:
     provider = provider.lower()
-    messages = _conversation_messages(history, current_question)
+    messages = _conversation_messages(history, current_question, research_context)
     if provider == "groq":
         if not api_key:
             raise AIProviderError("Groq: no saved API key was found. Add it once in the AI setup section.")
