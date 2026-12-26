@@ -10,7 +10,7 @@ from finwise_engine import classify_intent, format_inr, get_response, offline_fo
 from secrets_store import delete_credentials, load_credentials, save_credentials
 
 st.set_page_config(
-    page_title="FinWise | Personal Finance Assistant",
+    page_title="FinWise | Everyday Money Companion",
     page_icon="💠",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -20,37 +20,41 @@ st.markdown(
     """
     <style>
     :root { color-scheme: dark; }
-    .stApp { background: radial-gradient(circle at 8% 0%, #183528 0, #0a1711 34%, #07100c 100%); color: #edf5ef; }
-    [data-testid="stHeader"] { background: rgba(7,16,12,.90); }
-    [data-testid="stSidebar"] { background: linear-gradient(180deg, #102219 0%, #0b1711 100%); border-right: 1px solid rgba(111,168,132,.19); }
-    [data-testid="stSidebar"] > div { padding-top: 1.15rem; }
+    .stApp { background: radial-gradient(ellipse at 14% 0%, #1b3029 0, #141d20 34%, #101619 72%, #0d1317 100%); color: #edf1ed; }
+    [data-testid="stHeader"] { background: rgba(13,19,23,.94); }
+    [data-testid="stSidebar"] { background: linear-gradient(180deg, #151f21 0%, #11191b 100%); border-right: 1px solid rgba(150,174,157,.15); }
+    [data-testid="stSidebar"] > div { padding-top: 1.2rem; }
     .brand-row { display:flex; align-items:center; gap:12px; margin:0 0 3px 0; }
-    .brand-mark { width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:850; color:#07170f; background:linear-gradient(135deg,#9bd4ad,#4b9b70 60%,#2d6e4b); box-shadow:0 8px 25px rgba(67,145,97,.22); }
-    .brand-name { font-size:23px; font-weight:800; letter-spacing:-.7px; color:#f2f7f2; }
-    .brand-sub { color:#9bb4a3; font-size:10px; letter-spacing:1.6px; font-weight:700; }
-    .hero { border:1px solid rgba(116,171,133,.20); border-radius:25px; padding:29px 31px; background:linear-gradient(112deg,rgba(19,43,30,.97),rgba(18,37,27,.91) 56%,rgba(25,54,38,.86)); box-shadow:0 20px 58px rgba(0,0,0,.24); margin-bottom:18px; }
-    .eyebrow { color:#8bc79e; text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:850; }
-    .hero h1 { color:#f4f8f4; font-size:clamp(30px,4vw,44px); line-height:1.12; letter-spacing:-1.6px; margin:9px 0 8px 0; }
-    .hero p { color:#b0c2b4; font-size:15px; max-width:780px; margin:0; line-height:1.7; }
-    .hero-pill { display:inline-block; margin-top:16px; border:1px solid rgba(125,190,145,.27); color:#bce2c5; background:rgba(75,145,96,.11); border-radius:999px; padding:7px 12px; font-size:11px; font-weight:750; }
-    .section-label { color:#e0ebe2; font-size:16px; font-weight:760; margin:5px 0 12px; }
-    .feature-card { min-height:116px; border:1px solid rgba(119,166,131,.18); border-radius:18px; padding:16px; background:linear-gradient(145deg,rgba(19,39,28,.93),rgba(15,30,22,.92)); box-shadow:inset 0 1px 0 rgba(255,255,255,.025); }
-    .feature-icon { font-size:20px; margin-bottom:7px; color:#9bd0a8; }
-    .feature-title { color:#edf5ee; font-weight:760; font-size:13px; margin-bottom:4px; }
-    .feature-copy { color:#9aaf9f; font-size:11px; line-height:1.55; }
-    .stButton > button { border-radius:11px; border:1px solid rgba(110,173,128,.27); background:rgba(60,119,77,.12); color:#dceee0; font-weight:680; transition:all .16s ease; min-height:39px; }
-    .stButton > button:hover { border-color:#80bd91; color:#ffffff; background:rgba(63,137,83,.23); }
-    [data-testid="stChatMessage"] { border:1px solid rgba(116,171,133,.15); border-radius:18px; padding:14px 16px; background:rgba(15,30,22,.82); margin-bottom:10px; }
-    [data-testid="stMetric"] { background:rgba(18,39,27,.86); border:1px solid rgba(116,171,133,.18); padding:14px 16px; border-radius:17px; }
-    [data-testid="stMetricLabel"] { color:#a6bba9 !important; }
-    [data-testid="stMetricValue"] { color:#e5f3e8 !important; }
-    .small-note { color:#8fa596; font-size:11px; line-height:1.65; }
-    .status-chip { display:inline-block; border-radius:999px; padding:5px 10px; font-size:10px; font-weight:850; letter-spacing:.55px; background:rgba(70,132,87,.16); border:1px solid rgba(121,184,139,.27); color:#b4dfbd; }
-    .source-card { border:1px solid rgba(114,165,128,.18); background:rgba(17,35,25,.72); border-radius:13px; padding:12px 14px; margin:8px 0; }
-    .source-meta { color:#9caf9f; font-size:11px; }
-    div[data-baseweb="tab-list"] button[aria-selected="true"] { color:#9bd0a8 !important; }
-    div[data-baseweb="tab-highlight"] { background-color:#6eab7d !important; }
-    hr { border-color:rgba(116,171,133,.18); }
+    .brand-mark { width:43px; height:43px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:850; color:#f1eee5; background:linear-gradient(145deg,#38564a,#263c35 64%,#25302e); border:1px solid rgba(177,192,164,.28); box-shadow:0 8px 22px rgba(0,0,0,.22); }
+    .brand-name { font-size:23px; font-weight:800; letter-spacing:-.7px; color:#f1f3ef; }
+    .brand-sub { color:#a2b1a8; font-size:10px; letter-spacing:1.55px; font-weight:750; }
+    .hero { position:relative; overflow:hidden; border:1px solid rgba(157,177,159,.19); border-radius:22px; padding:30px 32px; background:linear-gradient(112deg,rgba(27,39,41,.98),rgba(25,42,39,.94) 58%,rgba(36,48,40,.90)); box-shadow:0 22px 60px rgba(0,0,0,.26); margin-bottom:18px; }
+    .hero:after { content:""; position:absolute; width:240px; height:240px; right:-78px; top:-118px; border:1px solid rgba(184,165,123,.18); border-radius:50%; box-shadow:0 0 0 24px rgba(184,165,123,.025),0 0 0 52px rgba(184,165,123,.018); pointer-events:none; }
+    .eyebrow { color:#c2ad7e; text-transform:uppercase; letter-spacing:2.05px; font-size:10px; font-weight:850; }
+    .hero h1 { color:#f4f4ef; font-size:clamp(31px,4.2vw,46px); line-height:1.1; letter-spacing:-1.7px; margin:10px 0 10px 0; font-weight:780; }
+    .hero p { color:#bdc8c1; font-size:15px; max-width:790px; margin:0; line-height:1.72; }
+    .hero-pill { display:inline-block; margin-top:17px; border:1px solid rgba(180,164,125,.25); color:#dfd2ae; background:rgba(166,146,103,.09); border-radius:999px; padding:7px 12px; font-size:10px; font-weight:750; letter-spacing:.15px; }
+    .section-label { color:#e8ece6; font-size:16px; font-weight:760; margin:5px 0 12px; letter-spacing:-.15px; }
+    .feature-card { min-height:119px; border:1px solid rgba(154,174,159,.16); border-radius:16px; padding:16px 17px; background:linear-gradient(145deg,rgba(28,39,41,.96),rgba(22,31,34,.95)); box-shadow:inset 0 1px 0 rgba(255,255,255,.025); border-top:2px solid rgba(153,173,151,.38); }
+    .feature-icon { font-size:19px; margin-bottom:8px; color:#c2ad7e; }
+    .feature-title { color:#edf0e9; font-weight:760; font-size:13px; margin-bottom:5px; letter-spacing:-.1px; }
+    .feature-copy { color:#aab7b0; font-size:11px; line-height:1.58; }
+    .stButton > button { border-radius:10px; border:1px solid rgba(154,174,159,.23); background:rgba(55,78,67,.20); color:#e0e8e1; font-weight:650; transition:all .16s ease; min-height:39px; }
+    .stButton > button:hover { border-color:#a9b99f; color:#ffffff; background:rgba(75,101,83,.30); }
+    .stButton > button[kind="primary"] { background:linear-gradient(105deg,#334e43,#425b4b); border-color:rgba(183,173,137,.35); color:#f5f2e8; }
+    [data-testid="stChatMessage"] { border:1px solid rgba(154,174,159,.14); border-radius:16px; padding:14px 16px; background:rgba(23,33,36,.88); margin-bottom:10px; }
+    [data-testid="stMetric"] { background:rgba(26,39,39,.86); border:1px solid rgba(154,174,159,.16); padding:14px 16px; border-radius:15px; }
+    [data-testid="stMetricLabel"] { color:#aab7af !important; }
+    [data-testid="stMetricValue"] { color:#e7eee7 !important; }
+    .small-note { color:#94a49a; font-size:11px; line-height:1.65; }
+    .status-chip { display:inline-block; border-radius:999px; padding:5px 10px; font-size:10px; font-weight:820; letter-spacing:.5px; background:rgba(80,111,88,.16); border:1px solid rgba(160,181,151,.23); color:#d4ddcf; }
+    .source-card { border:1px solid rgba(154,174,159,.16); background:rgba(24,36,37,.84); border-radius:12px; padding:13px 15px; margin:8px 0; }
+    .source-meta { color:#a0afa6; font-size:11px; }
+    div[data-baseweb="tab-list"] button[aria-selected="true"] { color:#d1bd8e !important; }
+    div[data-baseweb="tab-highlight"] { background-color:#aa9a70 !important; }
+    [data-testid="stChatInput"] textarea { border-color:rgba(164,179,160,.24) !important; }
+    a { color:#d2c094 !important; }
+    hr { border-color:rgba(154,174,159,.16); }
     </style>
     """,
     unsafe_allow_html=True,
@@ -81,11 +85,11 @@ if "messages" not in st.session_state:
         {
             "role": "assistant",
             "content": (
-                "Hello! 👋 I'm **FinWise**, your personal finance assistant.\n\n"
-                "I can help you plan budgets, understand expenses, estimate loan affordability, compare vehicle costs, "
-                "and learn financial concepts. Choose Offline or a connected AI provider in the sidebar."
+                "Welcome to **FinWise**. 👋\n\n"
+                "From your first paycheck to bigger money decisions, I can help you make sense of monthly bills, savings goals, EMIs, "
+                "market updates and everyday finance—without the jargon."
             ),
-            "followups": ["Create a budget for ₹50,000 monthly income", "What salary is needed for a ₹1 crore house?", "Explain SIPs in simple terms"],
+            "followups": ["Help me plan a ₹35,000 take-home salary", "Can I handle a ₹20,000 monthly EMI?", "Explain SIPs before I start investing"],
             "mode": "welcome",
         }
     ]
@@ -113,14 +117,23 @@ def cached_stock_quote(symbol: str, key: str):
 if st.session_state.get("_provider_to_select"):
     st.session_state.provider = st.session_state.pop("_provider_to_select")
 
-provider_options = ["Offline Rule-Based"]
+provider_options = ["Offline Toolkit"]
 if groq_key:
-    provider_options.append("Groq AI")
+    provider_options.append("Groq AI · Online")
 if gemini_key:
-    provider_options.append("Google Gemini AI")
-provider_options.append("Ollama Local AI")
-provider_to_key = {"Groq AI": "groq", "Google Gemini AI": "gemini", "Ollama Local AI": "ollama", "Offline Rule-Based": "offline"}
-preferred = "Groq AI" if groq_key else ("Google Gemini AI" if gemini_key else "Offline Rule-Based")
+    provider_options.append("Gemini AI · Online")
+# Ollama is an optional local-only feature. Do not advertise localhost as an AI
+# provider on a public Streamlit deployment unless the owner explicitly enables it.
+ollama_enabled = str(__import__("os").getenv("FINWISE_ENABLE_OLLAMA", "")).strip().lower() in {"1", "true", "yes"}
+if ollama_enabled:
+    provider_options.append("Ollama · Local")
+provider_to_key = {
+    "Groq AI · Online": "groq",
+    "Gemini AI · Online": "gemini",
+    "Ollama · Local": "ollama",
+    "Offline Toolkit": "offline",
+}
+preferred = "Groq AI · Online" if groq_key else ("Gemini AI · Online" if gemini_key else "Offline Toolkit")
 if st.session_state.get("provider") not in provider_options:
     st.session_state.provider = preferred
 
@@ -130,85 +143,96 @@ with st.sidebar:
         '<div class="brand-sub">PERSONAL FINANCE ASSISTANT</div></div></div>',
         unsafe_allow_html=True,
     )
-    st.caption("YOUR MONEY, MORE INTENTIONAL")
+    st.caption("YOUR MONEY. YOUR NEXT MOVE.")
     st.divider()
-    st.markdown("**Response mode**")
+    st.markdown("**Choose your assistant**")
     selected_label = st.selectbox(
         "Choose how FinWise responds",
         options=provider_options,
         key="provider",
-        help="AI modes use a connected language model. Offline mode uses transparent rule-based responses and calculations.",
+        help="Online AI modes are available after the owner connects Groq and/or Gemini in Streamlit Cloud Secrets. Offline Toolkit works without an API key.",
         label_visibility="collapsed",
     )
-    st.markdown(f'<span class="status-chip">ACTIVE: {selected_label.upper()}</span>', unsafe_allow_html=True)
-    if selected_label == "Offline Rule-Based":
-        st.caption("No API key or internet connection required. Uses defined finance topics and calculations.")
-    elif selected_label == "Ollama Local AI":
-        st.caption(f"Local model: `{ollama_model}` at `{ollama_base_url}`. Ollama must be installed and running.")
+    st.markdown(f'<span class="status-chip">ACTIVE · {selected_label.upper()}</span>', unsafe_allow_html=True)
+    if selected_label == "Offline Toolkit":
+        st.caption("Ready anytime. Budget, EMI and savings tools work without an API key; open-ended answers are limited to built-in topics.")
+    elif selected_label == "Ollama · Local":
+        st.caption(f"Local model: `{ollama_model}` at `{ollama_base_url}`. Available only when the app owner enables local Ollama.")
     else:
-        st.caption("Connected AI mode uses your saved provider key and the recent conversation as context.")
+        st.caption("Online language model with recent conversation context and retrieved finance research.")
 
     st.divider()
-    st.markdown("**AI + live data connections**")
+    st.markdown("**AI connections**")
     any_ai_key = bool(groq_key or gemini_key)
-    if allow_local_key_setup:
-        if any_ai_key:
-            st.success("Saved AI provider key(s) found. They are reused automatically.")
-        else:
-            st.info("Save Groq and/or Gemini once for online AI. Offline mode works without them.")
-        with st.expander("Connect or manage providers", expanded=not any_ai_key):
-            st.caption("Keys are saved outside the project folder in your local user profile. Existing keys are never displayed; blank fields keep saved values.")
+    if groq_key:
+        st.success("Groq AI · Connected")
+    else:
+        st.caption("Groq AI · Not connected")
+    if gemini_key:
+        st.success("Gemini AI · Connected")
+    else:
+        st.caption("Gemini AI · Not connected")
+
+    if not any_ai_key and not allow_local_key_setup:
+        st.warning("Online AI is not connected to this live app yet.")
+        with st.expander("Connect Groq and Gemini once", expanded=True):
+            st.markdown(
+                "**This is an owner-only setup.** Open your Streamlit workspace, choose this app → **Manage app** → **⋮** → **Settings** → **Secrets**. "
+                "Paste one or both provider keys below, then click **Save**. Streamlit will restart the app and the online options will appear here."
+            )
+            st.code('GROQ_API_KEY = "paste-your-groq-key-here"\nGEMINI_API_KEY = "paste-your-gemini-key-here"\nFINWISE_LOCAL_KEY_SETUP = false', language="toml")
+            st.markdown(
+                "[Create a Groq key](https://console.groq.com/keys) · "
+                "[Create a Gemini key](https://aistudio.google.com/apikey)"
+            )
+            st.caption("Do not paste API keys into this public website, a chat message, or GitHub. Add them only in the private Streamlit Secrets settings.")
+    elif allow_local_key_setup:
+        st.caption("Local key setup is enabled. Keys are saved in your OS user profile, outside the project folder.")
+        with st.expander("Add or update provider keys", expanded=not any_ai_key):
+            st.caption("Existing keys are never displayed. Leave a field blank to keep its saved value.")
             with st.form("provider_setup", clear_on_submit=True):
-                entered_groq = st.text_input("Groq API key", type="password", placeholder="Add or replace Groq key")
-                entered_gemini = st.text_input("Google Gemini API key", type="password", placeholder="Add or replace Gemini key")
-                entered_alpha = st.text_input("Alpha Vantage market-data key (optional)", type="password", placeholder="For individual ticker quote lookups")
+                entered_groq = st.text_input("Groq API key", type="password", placeholder="Paste Groq key")
+                entered_gemini = st.text_input("Gemini API key", type="password", placeholder="Paste Gemini key")
+                entered_alpha = st.text_input("Alpha Vantage key (optional)", type="password", placeholder="For stock quote lookups")
                 submitted = st.form_submit_button("Save connections", use_container_width=True, type="primary")
                 if submitted:
                     updates = {}
-                    if entered_groq.strip():
-                        updates["GROQ_API_KEY"] = entered_groq.strip()
-                    if entered_gemini.strip():
-                        updates["GEMINI_API_KEY"] = entered_gemini.strip()
-                    if entered_alpha.strip():
-                        updates["ALPHA_VANTAGE_API_KEY"] = entered_alpha.strip()
+                    if entered_groq.strip(): updates["GROQ_API_KEY"] = entered_groq.strip()
+                    if entered_gemini.strip(): updates["GEMINI_API_KEY"] = entered_gemini.strip()
+                    if entered_alpha.strip(): updates["ALPHA_VANTAGE_API_KEY"] = entered_alpha.strip()
                     if updates:
                         saved = save_credentials(updates)
                         if "GROQ_API_KEY" in updates:
-                            st.session_state["_provider_to_select"] = "Groq AI"
+                            st.session_state["_provider_to_select"] = "Groq AI · Online"
                         elif "GEMINI_API_KEY" in updates:
-                            st.session_state["_provider_to_select"] = "Google Gemini AI"
-                        st.success(f"Connections saved locally at {saved}. You will not be asked again on this computer.")
+                            st.session_state["_provider_to_select"] = "Gemini AI · Online"
+                        st.success(f"Connections saved locally at {saved}. They will be reused on this computer.")
                         st.rerun()
                     else:
                         st.info("No changes entered. Existing saved keys were left unchanged.")
-        if alpha_vantage_key:
-            st.caption("Optional ticker quote key detected and ready.")
-        else:
-            st.caption("Optional ticker quotes require an Alpha Vantage key. News and annual inflation research work without it.")
         if any_ai_key and st.button("Forget locally saved API keys", use_container_width=True):
             delete_credentials()
-            st.warning("Locally saved keys removed. Streamlit Cloud secrets and environment variables are unchanged.")
+            st.warning("Locally saved keys removed. Environment variables and Streamlit secrets are unchanged.")
             st.rerun()
     else:
-        if any_ai_key:
-            st.success("Cloud AI key(s) detected. Groq/Gemini are available in Response mode.")
-        else:
-            st.warning("Online AI is not configured. On Streamlit Cloud, add GROQ_API_KEY and GEMINI_API_KEY in App settings → Secrets. For local setup, create .streamlit/secrets.toml with FINWISE_LOCAL_KEY_SETUP = true to enable the one-time key form.")
-        if alpha_vantage_key:
-            st.success("Market quote provider key detected.")
-        else:
-            st.caption("Optional: add ALPHA_VANTAGE_API_KEY in Cloud Secrets to enable ticker quotes.")
-    st.caption("Never put API keys in GitHub. Streamlit Cloud reads credentials from App settings → Secrets.")
+        st.info("Your connected provider is ready. Add the other provider in Streamlit Cloud → Settings → Secrets if you want both options.")
+        st.caption("Keys are stored by Streamlit Cloud and are not part of this public repository.")
+
+    if alpha_vantage_key:
+        st.caption("Stock quote data source · Alpha Vantage connected")
+    else:
+        st.caption("Stock quote lookups are optional and need an Alpha Vantage key. Finance headlines and World Bank inflation history do not.")
+    st.caption("Provider keys are server-side secrets. Never commit them to GitHub or paste them into the public chat.")
 
     st.divider()
-    st.markdown("**Quick questions**")
+    st.markdown("**Everyday money questions**")
     quick_questions = [
-        "Create a budget for ₹50,000 monthly income",
-        "What salary do I need for a ₹1 crore house?",
-        "Suggest a car for monthly income of ₹1,50,000",
-        "Compare petrol, CNG and EV running costs",
-        "How can I reduce my expenses?",
-        "What is an SIP?",
+        "Help me plan a ₹35,000 take-home salary",
+        "Can I handle a ₹20,000 monthly EMI?",
+        "How much should I keep for emergencies?",
+        "Why are grocery and fuel costs changing?",
+        "Explain SIPs before I start investing",
+        "Summarise recent RBI and market updates",
     ]
     for idx, question in enumerate(quick_questions):
         if st.button(question, key=f"quick_{idx}", use_container_width=True):
@@ -221,24 +245,37 @@ with st.sidebar:
         st.session_state.pending_prompt = None
         st.rerun()
     st.markdown(
-        '<div class="small-note">FinWise v2.0<br>Rule-based mode + optional connected AI<br><br>'
+        '<div class="small-note">FINWISE · Everyday money, made clearer<br>Online research + offline tools<br><br>'
         'Messages stay in the active chat session. Do not enter account numbers, passwords, OTPs, or card details.</div>',
         unsafe_allow_html=True,
     )
 
 st.markdown(
-    '<div class="hero"><div class="eyebrow">PERSONAL FINANCE, MADE CLEARER</div>'
-    '<h1>Make smarter money decisions.</h1>'
-    '<p>AI-assisted financial guidance, current research from trusted sources, and transparent calculators—inside a calm, forest-green finance workspace.</p>'
-    '<span class="hero-pill">✦ Live finance research · AI conversations · INR tools · Offline calculations</span></div>',
+    '<div class="hero"><div class="eyebrow">MONEY MANAGEMENT FOR REAL LIFE</div>'
+    '<h1>Make every payday count.</h1>'
+    '<p>From rent and groceries to EMIs, savings and market shifts, get practical answers for the money decisions that shape everyday life.</p>'
+    '<span class="hero-pill">✦ Paycheck planning · Big purchases · Savings buffer · Market pulse</span></div>',
     unsafe_allow_html=True,
 )
 
+# Make the missing cloud configuration impossible to overlook. Credentials belong
+# in the owner's private Streamlit Secrets settings, never in this public page.
+if not any_ai_key and not allow_local_key_setup:
+    with st.container(border=True):
+        st.markdown("#### Connect online AI to unlock broader answers")
+        st.write("This live deployment is currently running with the Offline Toolkit only. Add your own Groq and/or Gemini key once in the app's private Streamlit Cloud settings. The AI options will appear automatically after the app restarts.")
+        st.code('GROQ_API_KEY = "your-groq-key"\nGEMINI_API_KEY = "your-gemini-key"\nFINWISE_LOCAL_KEY_SETUP = false', language="toml")
+        st.markdown("[Create Groq API key](https://console.groq.com/keys) · [Create Gemini API key](https://aistudio.google.com/apikey) · [Open Streamlit Cloud](https://share.streamlit.io/)")
+        st.caption("In Streamlit Cloud: Manage app → ⋮ → Settings → Secrets. Add keys there and save. Never paste keys into the chat or GitHub.")
+elif any_ai_key:
+    connected = [name for name, value in (("Groq", groq_key), ("Gemini", gemini_key)) if value]
+    st.success("Online AI ready: " + " + ".join(connected) + ". Choose your preferred provider in the sidebar.")
+
 feature_cols = st.columns(3)
 features = [
-    ("◫", "Plan your money", "Budgets, savings targets, spending categories and emergency reserves."),
-    ("⌂", "Check affordability", "Illustrative home/car budgets, EMIs, down payments and ownership costs."),
-    ("◇", "Understand finance", "SIPs, inflation, CIBIL, insurance, tax concepts and more."),
+    ("01", "Stretch your paycheck", "Give rent, groceries, travel, bills and savings a realistic place in your monthly plan."),
+    ("02", "Think before the EMI", "Check how a home, car or personal loan could fit your monthly cash flow."),
+    ("03", "Make sense of money news", "Follow market headlines, policy decisions and inflation from named sources."),
 ]
 for col, (icon, title, copy) in zip(feature_cols, features):
     with col:
@@ -248,17 +285,17 @@ for col, (icon, title, copy) in zip(feature_cols, features):
         )
 
 st.markdown("\n")
-chat_tab, market_tab, calculator_tab, about_tab = st.tabs(["  Chat with FinWise  ", "  Market intelligence  ", "  Quick calculators  ", "  About the project  "])
+chat_tab, market_tab, calculator_tab, about_tab = st.tabs(["  Money coach  ", "  Market pulse  ", "  Calculators  ", "  About FinWise  "])
 
 with chat_tab:
-    st.markdown('<div class="section-label">Your conversation</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Let’s sort out your money</div>', unsafe_allow_html=True)
     for index, item in enumerate(st.session_state.messages):
         with st.chat_message(item["role"]):
             st.markdown(item["content"])
             if item["role"] == "assistant" and item.get("mode") in {"groq", "gemini", "ollama"}:
                 st.caption(f"Generated by {item['mode'].upper()} AI · {item.get('model', 'provider model')}")
             elif item["role"] == "assistant" and item.get("mode") == "offline":
-                st.caption("Offline rule-based response · no generative AI used")
+                st.caption("Offline Toolkit · calculated by FinWise rules, not generative AI")
             if item["role"] == "assistant" and item.get("sources"):
                 with st.expander(f"Research sources · {len(item['sources'])} reference(s)"):
                     st.caption(f"Retrieved {item.get('source_retrieved_at', 'recently')} · Publisher and publication dates are shown below.")
@@ -276,7 +313,7 @@ with chat_tab:
                             st.session_state.pending_prompt = followup
                             st.rerun()
 
-    prompt = st.chat_input("Ask FinWise about your money...")
+    prompt = st.chat_input("Ask about your pay, rent, bills, EMIs, savings or the market...")
     if st.session_state.pending_prompt:
         prompt = st.session_state.pending_prompt
         st.session_state.pending_prompt = None
@@ -288,7 +325,7 @@ with chat_tab:
             answer = get_response(prompt)
             intent = classify_intent(prompt)
             if any(term in prompt.lower() for term in ("latest", "today", "current", "recent", "stock", "stocks", "share price", "market", "nifty", "sensex", "inflation", "cpi", "repo rate")):
-                answer += "\n\n**Live-data note:** Offline mode cannot contact current websites or market feeds. Switch to Groq/Gemini online mode or open Market intelligence when you have an internet connection. The offline calculations remain available, but they do not update themselves without a successful online refresh."
+                answer += "\n\n**Live-data note:** Offline mode cannot contact current websites or market feeds. Switch to Groq/Gemini online mode or open Market pulse when you have an internet connection. The offline calculations remain available, but they do not update themselves without a successful online refresh."
             st.session_state.messages.append({
                 "role": "assistant", "content": answer,
                 "followups": offline_followups(intent, prompt), "mode": "offline",
@@ -321,7 +358,7 @@ with chat_tab:
                         "publisher": "World Bank",
                         "title": "India: Inflation, consumer prices (annual %)",
                         "url": inflation_data.get("source", "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN"),
-                        "published": "Annual series; latest available observation shown in Market intelligence",
+                        "published": "Annual series; latest available observation shown in Market pulse",
                     })
                 if not sources:
                     answer += "\n\n*Source transparency: no trusted live source result was retrieved for this question. This answer may use general model knowledge and should not be treated as a verified market update.*"
@@ -336,10 +373,10 @@ with chat_tab:
                 diagnostic = (
                     f"⚠️ **{selected_label} could not generate an AI response.**\n\n"
                     f"{str(error)}\n\n"
-                    "This is a provider/API connection error, not an AI-generated answer. Check the key, quota, model access or connection."
+                    "This is a provider/API connection error, not an AI-generated answer. Check the key, provider quota, model access or internet connection."
                 )
                 if offline_intent != "fallback":
-                    diagnostic += "\n\n---\n\n**Offline rule-based guidance (clearly separate from AI):**\n\n" + offline_answer
+                    diagnostic += "\n\n---\n\n**Offline Toolkit guidance (clearly separate from AI):**\n\n" + offline_answer
                 st.session_state.messages.append({
                     "role": "assistant", "content": diagnostic,
                     "followups": offline_followups(offline_intent, prompt), "mode": "error",
@@ -347,8 +384,8 @@ with chat_tab:
         st.rerun()
 
 with market_tab:
-    st.markdown('<div class="section-label">Current finance research</div>', unsafe_allow_html=True)
-    st.caption("Refreshes data on demand. The app keeps the last successful snapshot in this active session; offline mode can display that snapshot but cannot fetch newer data while disconnected.")
+    st.markdown('<div class="section-label">Your money, in context</div>', unsafe_allow_html=True)
+    st.caption("FinWise retrieves recent finance reporting from an allow-list of established publishers, and official macroeconomic series where available. Refresh on demand; each item shows its publisher and publication date. Market prices can be delayed or subject to provider limits.")
     refresh_col, status_col = st.columns([1, 2])
     with refresh_col:
         refresh_market = st.button("↻ Refresh market & inflation data", type="primary", use_container_width=True)
@@ -363,7 +400,7 @@ with market_tab:
 
     macro_col, quote_col = st.columns([1.05, 1], gap="large")
     with macro_col:
-        st.markdown("#### India inflation trend")
+        st.markdown("#### What prices are doing")
         inflation_data = st.session_state.get("india_inflation_snapshot")
         if inflation_data is None:
             st.info("No inflation snapshot is loaded in this session yet. Use **Refresh market & inflation data**, or ask an online AI question about inflation.")
@@ -378,7 +415,7 @@ with market_tab:
             else:
                 st.warning(inflation_data.get("error", "Inflation series is currently unavailable."))
     with quote_col:
-        st.markdown("#### Individual stock quote")
+        st.markdown("#### Look up a stock")
         if alpha_vantage_key:
             with st.form("stock_quote_form"):
                 ticker = st.text_input("Ticker / provider symbol", value="", placeholder="e.g. IBM or a supported exchange symbol")
@@ -397,7 +434,7 @@ with market_tab:
             st.markdown("[Get an Alpha Vantage API key](https://www.alphavantage.co/support/#api-key)")
 
     st.divider()
-    st.markdown("#### Market, policy and finance headlines")
+    st.markdown("#### What is moving markets and policy?")
     with st.form("finance_news_search"):
         market_query = st.text_input("Search topic", value="India markets latest stocks RBI interest rates inflation", placeholder="e.g. RBI policy, Nifty, banking, inflation")
         news_submit = st.form_submit_button("Search trusted sources", use_container_width=True, type="primary")
@@ -428,23 +465,23 @@ with market_tab:
     st.warning("Market information can be delayed or revised. This is an educational research panel, not a trading terminal. Check the linked source for the full article, event date and original data before making decisions.")
 
 with calculator_tab:
-    st.markdown('<div class="section-label">Simple financial planning tools</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Useful numbers for real-life decisions</div>', unsafe_allow_html=True)
     budget_col, emergency_col, house_col = st.columns(3, gap="large")
     with budget_col:
-        st.markdown("#### Monthly budget")
+        st.markdown("#### Payday plan")
         income = st.number_input("Monthly take-home income (₹)", min_value=0, value=50000, step=1000, key="calc_income")
         if income > 0:
             st.metric("Suggested savings (20%)", format_inr(income * .20))
             st.write(f"Needs (50%): **{format_inr(income * .50)}**")
             st.write(f"Wants (30%): **{format_inr(income * .30)}**")
     with emergency_col:
-        st.markdown("#### Emergency fund")
+        st.markdown("#### Your safety buffer")
         expenses = st.number_input("Monthly essential expenses (₹)", min_value=0, value=20000, step=500, key="calc_expenses")
         if expenses > 0:
             st.metric("Six-month reserve", format_inr(expenses * 6))
             st.write(f"Three months: **{format_inr(expenses * 3)}**")
     with house_col:
-        st.markdown("#### Home-loan estimate")
+        st.markdown("#### Home purchase check")
         house_price = st.number_input("Property price (₹)", min_value=0, value=10000000, step=500000, key="calc_house")
         if house_price > 0:
             st.metric("Illustrative 20% down payment", format_inr(house_price * .20))
@@ -452,10 +489,10 @@ with calculator_tab:
     st.caption("Illustrative calculations only. Actual rates, lender policies, fees, tax and eligibility vary.")
 
 with about_tab:
-    st.markdown('<div class="section-label">About FinWise</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">A clearer way to think about money</div>', unsafe_allow_html=True)
     st.write(
-        "FinWise is an academic personal-finance chatbot project. It combines structured offline intent handling and calculators with optional conversational AI providers. "
-        "Connected AI modes use the recent conversation so follow-up questions can refer to details already shared."
+        "FinWise is a personal-finance companion built for everyday decisions—from planning a paycheck and handling monthly bills to understanding EMIs and following financial news. "
+        "Online modes use Groq or Gemini with recent conversation context and retrieved source material. Offline Toolkit keeps core calculators and defined learning topics available without a network connection."
     )
     st.markdown("**Included interaction categories**")
     st.markdown(
@@ -474,6 +511,6 @@ with about_tab:
 
 st.divider()
 st.caption(
-    "FinWise is an educational project. It does not access bank accounts or provide personalized investment, tax, legal, or lending advice. "
+    "FinWise is an educational tool. It does not access bank accounts or provide personalized investment, tax, legal, or lending advice. "
     "AI responses and third-party data can be incomplete or inaccurate; independently verify important decisions and current rules."
 )

@@ -1,16 +1,15 @@
-# FinWise Online Research Edition – Deployment Checklist
+# FinWise deployment checklist
 
-- [ ] Run `python -m unittest discover -s tests -v` locally.
 - [ ] Run `python -m py_compile app.py ai_client.py data_sources.py finwise_engine.py secrets_store.py`.
-- [ ] Check `.gitignore`; do not commit `.streamlit/secrets.toml`, `.env`, credential JSON, or `venv/`.
-- [ ] Push changes to GitHub branch `main`.
-- [ ] In Streamlit Cloud, open App settings → Secrets.
-- [ ] Add `GROQ_API_KEY` and `GEMINI_API_KEY` (both optional, but both can be configured).
-- [ ] Set `FINWISE_LOCAL_KEY_SETUP = false` for the public deployment.
-- [ ] Optionally add `ALPHA_VANTAGE_API_KEY` for individual ticker lookups.
-- [ ] Confirm the app shows Groq AI and Google Gemini AI in Response mode.
-- [ ] Test an open-ended finance question; confirm sources appear under the response.
-- [ ] Test an inflation question; confirm annual World Bank data is labelled as annual.
-- [ ] Test Market intelligence headlines and the optional ticker quote panel.
-- [ ] Test Offline Rule-Based mode and confirm live-data requests are explicitly marked unavailable offline.
-- [ ] Test the public URL in a private/incognito browser window.
+- [ ] Run `python -m unittest discover -s tests -v`.
+- [ ] Confirm `.gitignore` excludes `venv/`, `.streamlit/secrets.toml`, `.env` and local credentials JSON.
+- [ ] Push the updated files to GitHub branch `main`.
+- [ ] Wait for Streamlit Community Cloud to rebuild the app from `main`.
+- [ ] Open the app's Manage app → Settings → Secrets page.
+- [ ] Add `GROQ_API_KEY` and `GEMINI_API_KEY`; keep `FINWISE_LOCAL_KEY_SETUP = false` for the public app.
+- [ ] Save Secrets and wait for Streamlit to restart.
+- [ ] Verify the provider selector lists Groq AI · Online and Gemini AI · Online.
+- [ ] Test a broad question with each AI provider and verify sources are displayed when retrieval succeeds.
+- [ ] Test a latest market/news question, the annual World Bank inflation series, and optional Alpha Vantage ticker quote.
+- [ ] Test Offline Toolkit and confirm that current data is not falsely described as live when disconnected.
+- [ ] Test the public URL in an incognito browser window. Consider access restriction/rate protection before wider public sharing because AI API usage is charged/limited to the app owner's keys.
